@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Permuter Image</title>
+</head>
+<body>
+  <form>
+    <img id="img1" src="fleur blanche.jpg">
+    <img id="img2" src="fleur jaune.jpg">
+    <img id="img3" src="fleur violette.jpg"><br>
+    <input type="button" value="Permuter" onclick="permuter()">
+  </form>
+
+  <script>
+    function permuter() {
+      setInterval(function () {
+        let i1 = document.getElementById("img1");
+        let i2 = document.getElementById("img2");
+        let i3 = document.getElementById("img3");
+        let temp = i1.src;
+        i1.src = i2.src;
+        i2.src = i3.src;
+        i3.src = temp;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

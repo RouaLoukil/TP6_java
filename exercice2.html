@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Calculatrice</title>
+</head>
+<body>
+  <form>
+    Valeur 1 : <input type="text" id="v1">
+    Valeur 2 : <input type="text" id="v2"><br>
+    <b>Opérateurs :</b><br>
+    <input type="radio" name="op" value="+" checked> Addition<br>
+    <input type="radio" name="op" value="-"> Soustraction<br>
+    <input type="radio" name="op" value="/"> Dévision<br>
+    <input type="radio" name="op" value="*"> Multiplication<br>
+    <input type="button" value="Calculer" onclick="calculer()">
+    <input type="reset" value="Annuler">
+  </form>
+
+  <script>
+    function calculer() {
+      var v1 = Number(document.getElementById("v1").value);
+      var v2 = Number(document.getElementById("v2").value);
+      var op = document.querySelector('input[name="op"]:checked').value;
+      var res;
+
+      if (op == "+") {
+        res = v1 + v2;
+      } else if (op == "-") {
+        res = v1 - v2;
+      } else if (op == "/") {
+        res = v1 / v2;
+      } else {
+        res = v1 * v2;
+      }
+
+      alert(res);
+    }
+  </script>
+</body>
+</html>

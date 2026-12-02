@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Album des animaux</title>
+</head>
+<body>
+  <fieldset>
+    <legend>Album des animaux</legend>
+    <input type="radio" name="animal" value="chien" checked onchange="changer()"> Chien<br>
+    <input type="radio" name="animal" value="oiseau" onchange="changer()"> Oiseau<br>
+    <input type="radio" name="animal" value="papillon" onchange="changer()"> Papillon<br>
+    <img id="img" src="chien.jpg"><br>
+    <input type="text" id="txt" value="j'ai 4 pattes">
+  </fieldset>
+
+  <script>
+    function changer() {
+      var choix = document.querySelector('input[name="animal"]:checked').value;
+      var img = document.getElementById("img");
+      var txt = document.getElementById("txt");
+
+      if (choix == "chien") {
+        img.src = "i1.jpg";
+        txt.value = "j'ai 4 pattes";
+      } else if (choix == "oiseau") {
+        img.src = "i2.jpg";
+        txt.value = "J'ai des plumes";
+      } else {
+        img.src = "i3.jpg";
+        txt.value = "J'ai des ailles";
+      }
+    }
+  </script>
+</body>
+</html>

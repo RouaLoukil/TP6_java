@@ -1,0 +1,35 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Etat</title>
+</head>
+<body>
+  <form>
+    Nom & prénom <input type="text" id="nom" onfocus="AfficheFocus()" onblur="Majuscule(); AfficheBlur();" onkeyup="Longueur()"><br>
+    Nombre de caractères <input type="text" id="nb"><br>
+    Etat <input type="text" id="etat">
+  </form>
+
+  <script>
+    function Majuscule() {
+      var champ = document.getElementById("nom");
+      champ.value = champ.value.toUpperCase();
+    }
+
+    function Longueur() {
+      var val = document.getElementById("nom").value;
+      document.getElementById("nb").value = val.length;
+    }
+
+    function AfficheFocus() {
+      document.getElementById("etat").value = "Entrez votre nom et prénom";
+    }
+
+    function AfficheBlur() {
+      document.getElementById("etat").value = "Vous êtes le bienvenu";
+    }
+  </script>
+</body>
+</html>

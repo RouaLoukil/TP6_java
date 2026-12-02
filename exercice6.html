@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Couleurs</title>
+</head>
+<body>
+  <h2>COULEURS</h2>
+  <form>
+    Couleur : <input type="color" id="couleur" value="#ffff00"><br>
+    Nom couleur : <input type="text" id="nom"><br>
+    <input type="button" value="Ajouter" onclick="ajouter()">
+    <input type="button" value="Retrouver code couleur" onclick="retrouver()"><br>
+    <select id="liste" size="4">
+      <option value="#000000">Noir</option>
+      <option value="#ff0000">Rouge</option>
+      <option value="#0000ff">Bleu</option>
+      <option value="#ffff00">Jaune</option>
+    </select>
+  </form>
+
+  <script>
+    function ajouter() {
+      var nom = document.getElementById("nom").value;
+      var code = document.getElementById("couleur").value;
+      var opt = document.createElement("option");
+      opt.text = nom;
+      opt.value = code;
+      document.getElementById("liste").add(opt);
+    }
+
+    function retrouver() {
+      var liste = document.getElementById("liste");
+      alert(liste.value);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>VEHICULE</title>
+</head>
+<body>
+  <h2>VEHICULE</h2>
+  <form>
+    Matricule : <input type="text" id="matricule"><br>
+    Type: <input type="text" id="type" value="voiture"><br>
+    Carburant :
+    <input type="radio" name="carburant" value="Sans Pb"> Sans Pb
+    <input type="radio" name="carburant" value="Super"> Super
+    <input type="radio" name="carburant" value="Gazoil"> Gazoil<br>
+    Puissance <input type="text" id="puissance"><br>
+    Options :<br>
+    <input type="checkbox" name="options" value="Climatiseur"> Climatiseur<br>
+    <input type="checkbox" name="options" value="Alarme"> Alarme<br>
+    <input type="checkbox" name="options" value="Fermeture centrale"> Fermeture centrale<br>
+    <input type="button" value="Envoyer" onclick="Verif()">
+    <input type="reset" value="Rétablir">
+  </form>
+
+  <script>
+    function Verif() {
+      var mat = document.getElementById("matricule").value;
+      var puis = document.getElementById("puissance").value;
+      var exp = /^[0-9]{4}TU[0-9]{3}$/;
+
+      if (mat == "" || puis == "") {
+        alert("Veuillez remplir Matricule et Puissance");
+        return;
+      }
+
+      if (!exp.test(mat)) {
+        alert("Matricule invalide");
+        return;
+      }
+
+      var type = document.getElementById("type").value;
+      var carbEl = document.querySelector('input[name="carburant"]:checked');
+      var carburant = carbEl ? carbEl.value : "";
+      var optsChecked = document.querySelectorAll('input[name="options"]:checked');
+      var opts = [];
+
+      for (var i = 0; i < optsChecked.length; i++) {
+        opts.push(optsChecked[i].value);
+      }
+
+      var FenVoiture = window.open("", "FenVoiture", "width=500,height=500,location=yes,menubar=yes,resizable=yes");
+      FenVoiture.document.write(
+        "Matricule : " + mat + "<br>" +
+        "Type : " + type + "<br>" +
+        "Carburant : " + carburant + "<br>" +
+        "Puissance : " + puis + "<br>" +
+        "Options : " + opts.join(", ")
+      );
+    }
+  </script>
+</body>
+</html>

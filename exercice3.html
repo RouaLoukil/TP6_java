@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu</title>
+</head>
+<body>
+  <h2>Composez votre menu</h2>
+  <p>Choisissez une entree, un plat et un dessert, puis appuyez sur le bouton "Envoi".</p>
+
+  <label>Entree :
+    <select id="entree">
+      <option value="18.00">Pate en croute</option>
+      <option value="12.00">Salade</option>
+    </select>
+  </label>
+
+  <label>Plat principal :
+    <select id="plat" multiple size="3">
+      <option value="50.50">Couscous</option>
+      <option value="25.00">riz</option>
+      <option value="22.00">soupe</option>
+    </select>
+  </label>
+
+  <label>Dessert :
+    <select id="dessert">
+      <option value="16.50">Glace</option>
+      <option value="10.00">jus</option>
+    </select>
+  </label>
+  <br><br>
+
+  <button type="button" onclick="facture()">Envoi</button><br><br>
+  <textarea id="res" rows="7" cols="45" readonly></textarea>
+
+  <script>
+    function facture() {
+      let prixEntree = Number(document.getElementById("entree").value);
+      let platSelect = document.getElementById("plat");
+      let prixPlats = 0;
+
+      for (let opt of platSelect.selectedOptions) {
+        prixPlats += Number(opt.value);
+      }
+
+      let prixDessert = Number(document.getElementById("dessert").value);
+      let total = prixEntree + prixPlats + prixDessert;
+
+      document.getElementById("res").value =
+        "Prix a payer :\n" +
+        "Entree  : " + prixEntree.toFixed(2) + "\n" +
+        "Plat    : " + prixPlats.toFixed(2) + "\n" +
+        "Dessert : " + prixDessert.toFixed(2) + "\n" +
+        "Total   : " + total;
+    }
+  </script>
+</body>
+</html>
